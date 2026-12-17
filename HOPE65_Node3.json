@@ -1,0 +1,647 @@
+{
+  "title": "HOPE65 • Node 3",
+  "name": "HOPE65 • Node 3",
+  "configuration": {
+    "widgets": {
+      "3cd94f0e-ba36-5bc3-9562-72772016563d": {
+        "type": "latest",
+        "typeFullFqn": "system.digital_gauges.simple_neon_gauge_justgage",
+        "id": "3cd94f0e-ba36-5bc3-9562-72772016563d",
+        "sizeX": 12,
+        "sizeY": 6,
+        "config": {
+          "title": "Tần số thực",
+          "showTitle": false,
+          "backgroundColor": "#080b11",
+          "color": "#90caf9",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "0px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "Hz",
+          "decimals": 2,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_out_hz",
+                  "type": "timeseries",
+                  "label": "Tần số thực",
+                  "color": "#90caf9",
+                  "settings": {},
+                  "units": "Hz",
+                  "decimals": 2
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 50,
+            "donutStartAngle": 90,
+            "gaugeType": "donut",
+            "showMinMax": true,
+            "showValue": true,
+            "gaugeWidthScale": 1,
+            "dashThickness": 2,
+            "gaugeColor": "#2d3038",
+            "neonGlowBrightness": 0,
+            "animation": true,
+            "animationDuration": 400,
+            "animationRule": "linear",
+            "levelColors": [],
+            "valueFont": {
+              "family": "Roboto",
+              "size": 32,
+              "style": "normal",
+              "weight": "500",
+              "color": "#d9e4f6"
+            },
+            "minMaxFont": {
+              "family": "Roboto",
+              "size": 12,
+              "style": "normal",
+              "weight": "400",
+              "color": "#a4b1c8"
+            }
+          }
+        }
+      },
+      "2eaa8c41-6bec-5cf9-8f6e-4f90b53ca0a6": {
+        "type": "rpc",
+        "typeFullFqn": "system.control_widgets.switch_control",
+        "id": "2eaa8c41-6bec-5cf9-8f6e-4f90b53ca0a6",
+        "sizeX": 6,
+        "sizeY": 6,
+        "config": {
+          "title": "Bật/Tắt",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "0px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da"
+          },
+          "targetDeviceAliases": [
+            "1e2c4efa-0743-5d88-9423-55fb853805da"
+          ],
+          "settings": {
+            "title": "",
+            "initialValue": false,
+            "showOnOffLabels": true,
+            "retrieveValueMethod": "timeseries",
+            "valueKey": "node3_run",
+            "getValueMethod": "getRun3",
+            "setValueMethod": "setRun3",
+            "parseValueFunction": "return data === true || data === \"true\";",
+            "convertValueFunction": "return value;",
+            "requestTimeout": 15000,
+            "requestPersistent": false
+          }
+        }
+      },
+      "3a24752d-14a2-509f-ab65-99863107812d": {
+        "type": "rpc",
+        "typeFullFqn": "system.control_widgets.knob_control",
+        "id": "3a24752d-14a2-509f-ab65-99863107812d",
+        "sizeX": 6,
+        "sizeY": 6,
+        "config": {
+          "title": "Điều chỉnh tần số",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "0px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "Hz",
+          "decimals": 2,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da"
+          },
+          "targetDeviceAliases": [
+            "1e2c4efa-0743-5d88-9423-55fb853805da"
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 50,
+            "title": "Điều chỉnh tần số",
+            "initialValue": 0,
+            "initialState": {
+              "action": "GET_TIME_SERIES",
+              "defaultValue": 0,
+              "getTimeSeries": {
+                "key": "node3_set_hz"
+              },
+              "executeRpc": {
+                "method": "getFrequency3",
+                "requestTimeout": 15000,
+                "requestPersistent": false
+              },
+              "dataToValue": {
+                "type": "NONE"
+              }
+            },
+            "valueChange": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setFrequency3",
+                "requestTimeout": 15000,
+                "requestPersistent": false
+              },
+              "valueToData": {
+                "type": "VALUE"
+              }
+            }
+          }
+        }
+      },
+      "fd2689d9-ea98-579e-a805-48282cf7b83b": {
+        "type": "latest",
+        "typeFullFqn": "system.cards.simple_card",
+        "id": "fd2689d9-ea98-579e-a805-48282cf7b83b",
+        "sizeX": 6,
+        "sizeY": 5,
+        "config": {
+          "title": "Điện áp",
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "V",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_voltage_v",
+                  "type": "timeseries",
+                  "label": "Điện áp",
+                  "color": "#202124",
+                  "settings": {},
+                  "units": "V",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top"
+          }
+        }
+      },
+      "1fbf7f59-12af-5096-9a09-0c05b3257fed": {
+        "type": "latest",
+        "typeFullFqn": "system.cards.simple_card",
+        "id": "1fbf7f59-12af-5096-9a09-0c05b3257fed",
+        "sizeX": 6,
+        "sizeY": 5,
+        "config": {
+          "title": "Dòng điện",
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "A",
+          "decimals": 2,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_current_a",
+                  "type": "timeseries",
+                  "label": "Dòng điện",
+                  "color": "#202124",
+                  "settings": {},
+                  "units": "A",
+                  "decimals": 2
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top"
+          }
+        }
+      },
+      "d9878cf8-68a0-5bd2-b7ae-41d083f123c0": {
+        "type": "rpc",
+        "typeFullFqn": "system.control_widgets.switch_control",
+        "id": "d9878cf8-68a0-5bd2-b7ae-41d083f123c0",
+        "sizeX": 6,
+        "sizeY": 5,
+        "config": {
+          "title": "Thuận",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "0px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da"
+          },
+          "targetDeviceAliases": [
+            "1e2c4efa-0743-5d88-9423-55fb853805da"
+          ],
+          "settings": {
+            "title": "",
+            "initialValue": false,
+            "showOnOffLabels": true,
+            "retrieveValueMethod": "timeseries",
+            "valueKey": "node3_forward",
+            "getValueMethod": "getForward3",
+            "setValueMethod": "setForward3",
+            "parseValueFunction": "return data === true || data === \"true\";",
+            "convertValueFunction": "return value;",
+            "requestTimeout": 15000,
+            "requestPersistent": false
+          }
+        }
+      },
+      "0714eb56-46b6-5657-9570-0af61218aeef": {
+        "type": "rpc",
+        "typeFullFqn": "system.control_widgets.switch_control",
+        "id": "0714eb56-46b6-5657-9570-0af61218aeef",
+        "sizeX": 6,
+        "sizeY": 5,
+        "config": {
+          "title": "Nghịch",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "0px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da"
+          },
+          "targetDeviceAliases": [
+            "1e2c4efa-0743-5d88-9423-55fb853805da"
+          ],
+          "settings": {
+            "title": "",
+            "initialValue": false,
+            "showOnOffLabels": true,
+            "retrieveValueMethod": "timeseries",
+            "valueKey": "node3_reverse",
+            "getValueMethod": "getReverse3",
+            "setValueMethod": "setReverse3",
+            "parseValueFunction": "return data === true || data === \"true\";",
+            "convertValueFunction": "return value;",
+            "requestTimeout": 15000,
+            "requestPersistent": false
+          }
+        }
+      },
+      "743827f5-de60-57e4-a78e-51514a3225f9": {
+        "type": "latest",
+        "typeFullFqn": "system.cards.simple_card",
+        "id": "743827f5-de60-57e4-a78e-51514a3225f9",
+        "sizeX": 8,
+        "sizeY": 3,
+        "config": {
+          "title": "Phản hồi biến tần",
+          "showTitle": false,
+          "backgroundColor": "#e7f2fb",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_state",
+                  "type": "timeseries",
+                  "label": "Phản hồi biến tần",
+                  "color": "#202124",
+                  "settings": {},
+                  "units": "",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top"
+          }
+        }
+      },
+      "e53b03cf-95ce-5c3d-8903-bc294ab8eb32": {
+        "type": "latest",
+        "typeFullFqn": "system.cards.simple_card",
+        "id": "e53b03cf-95ce-5c3d-8903-bc294ab8eb32",
+        "sizeX": 8,
+        "sizeY": 3,
+        "config": {
+          "title": "Sẵn sàng chạy / chọn chiều",
+          "showTitle": false,
+          "backgroundColor": "#ecf5e7",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_ready",
+                  "type": "timeseries",
+                  "label": "Sẵn sàng chạy / chọn chiều",
+                  "color": "#202124",
+                  "settings": {},
+                  "units": "",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top"
+          }
+        }
+      },
+      "2c4261a8-2f51-5eb1-81ea-11b67f59f8eb": {
+        "type": "latest",
+        "typeFullFqn": "system.cards.simple_card",
+        "id": "2c4261a8-2f51-5eb1-81ea-11b67f59f8eb",
+        "sizeX": 8,
+        "sizeY": 3,
+        "config": {
+          "title": "Kết quả lệnh Cloud",
+          "showTitle": false,
+          "backgroundColor": "#fff3db",
+          "color": "#202124",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "padding": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "widgetStyle": {},
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "1e2c4efa-0743-5d88-9423-55fb853805da",
+              "dataKeys": [
+                {
+                  "name": "node3_result",
+                  "type": "timeseries",
+                  "label": "Kết quả lệnh Cloud",
+                  "color": "#202124",
+                  "settings": {},
+                  "units": "",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top"
+          }
+        }
+      }
+    },
+    "states": {
+      "default": {
+        "name": "HOPE65 • Node 3",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "3cd94f0e-ba36-5bc3-9562-72772016563d": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 12,
+                "sizeY": 6,
+                "mobileHeight": 6,
+                "mobileOrder": 0
+              },
+              "2eaa8c41-6bec-5cf9-8f6e-4f90b53ca0a6": {
+                "col": 12,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 6,
+                "mobileHeight": 6,
+                "mobileOrder": 1
+              },
+              "3a24752d-14a2-509f-ab65-99863107812d": {
+                "col": 18,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 6,
+                "mobileHeight": 6,
+                "mobileOrder": 2
+              },
+              "fd2689d9-ea98-579e-a805-48282cf7b83b": {
+                "col": 0,
+                "row": 6,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileHeight": 5,
+                "mobileOrder": 3
+              },
+              "1fbf7f59-12af-5096-9a09-0c05b3257fed": {
+                "col": 6,
+                "row": 6,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileHeight": 5,
+                "mobileOrder": 4
+              },
+              "d9878cf8-68a0-5bd2-b7ae-41d083f123c0": {
+                "col": 12,
+                "row": 6,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileHeight": 5,
+                "mobileOrder": 5
+              },
+              "0714eb56-46b6-5657-9570-0af61218aeef": {
+                "col": 18,
+                "row": 6,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileHeight": 5,
+                "mobileOrder": 6
+              },
+              "743827f5-de60-57e4-a78e-51514a3225f9": {
+                "col": 0,
+                "row": 11,
+                "sizeX": 8,
+                "sizeY": 3,
+                "mobileHeight": 3,
+                "mobileOrder": 7
+              },
+              "e53b03cf-95ce-5c3d-8903-bc294ab8eb32": {
+                "col": 8,
+                "row": 11,
+                "sizeX": 8,
+                "sizeY": 3,
+                "mobileHeight": 3,
+                "mobileOrder": 8
+              },
+              "2c4261a8-2f51-5eb1-81ea-11b67f59f8eb": {
+                "col": 16,
+                "row": 11,
+                "sizeX": 8,
+                "sizeY": 3,
+                "mobileHeight": 3,
+                "mobileOrder": 9
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#f4f5f7",
+              "columns": 24,
+              "margin": 12,
+              "outerMargin": true,
+              "layoutType": "default",
+              "autoFillHeight": true,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 65
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "1e2c4efa-0743-5d88-9423-55fb853805da": {
+        "id": "1e2c4efa-0743-5d88-9423-55fb853805da",
+        "alias": "ESP32_HOPE65",
+        "filter": {
+          "type": "entityName",
+          "entityType": "DEVICE",
+          "entityNameFilter": "LoRa-HOPE65",
+          "resolveMultiple": false
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "interval": 1000,
+        "timewindowMs": 60000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 200
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": true,
+      "showDashboardTimewindow": false,
+      "showEntitiesSelect": false,
+      "toolbarAlwaysOpen": false,
+      "showDashboardsSelect": false,
+      "showDashboardExport": true
+    }
+  },
+  "resources": [],
+  "mobileHide": false
+}
