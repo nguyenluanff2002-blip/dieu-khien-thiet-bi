@@ -11,7 +11,7 @@ Dùng **một Device cho ESP32**. Master, Node 1, Node 2 và Node 3 dùng chung 
 
 ## 2. Các biến trong code ESP32
 
-Mở `LoRa_ESP32/LoRa_ESP32.ino` trong Arduino IDE và chọn tab **GatewayConfig.h**. Giữ các tệp `.h` cùng thư mục với `.ino`. Chỉ sửa bản trên máy cá nhân.
+Mở `HOPE65_D4_ESP32/HOPE65_D4_ESP32.ino` trong Arduino IDE và chọn tab **HOPE65_D4_Config.h**. Giữ các tệp `.h` cùng thư mục với `.ino`. Chỉ sửa bản trên máy cá nhân.
 
 | Biến | Cách điền |
 |---|---|
@@ -29,14 +29,14 @@ Mở `LoRa_ESP32/LoRa_ESP32.ino` trong Arduino IDE và chọn tab **GatewayConfi
 
 ## 3. Nạp ba bo
 
-- STM32CubeIDE → Import → Existing Projects into Workspace → chọn `LoRa_Master` và `LoRa_Node3`. Clean và Build, không Generate Code từ .ioc. Cập nhật cả hai vì gói LoRa Node 3 đã thêm hai trường. Giữ nguyên Node 1 và Node 2.
+- STM32CubeIDE → Import → Existing Projects into Workspace → chọn `HOPE65_D4_Master` và `HOPE65_D4_Node3`. Clean và Build, không Generate Code từ .ioc. Cập nhật cả hai vì gói LoRa Node 3 đã thêm hai trường. Giữ nguyên Node 1 và Node 2.
 - Arduino IDE → ESP32 Dev Module (DevKit/WROOM-32). Cấu hình đã kiểm tra dùng **Arduino-ESP32 2.0.17**, WiFiManager 2.0.17, PubSubClient 2.8, ArduinoJson 7.3.1. Code dùng gói chứng chỉ tích hợp của phiên bản core này.
 - UART 115200 8N1, PA9 Master → GPIO16 ESP32, PA10 Master ← GPIO17 ESP32, chung GND. Giữ nguyên dây Modbus và LoRa.
 - Mở Serial Monitor ở 115200. Đợi Wi-Fi, NTP, dòng `[MQTT] ThingsBoard Cloud CONNECTED` và `[TB3]`. Trong **Devices → thiết bị ESP32 → Latest telemetry**, kiểm tra `node3_online` và `node3_rs485` đều là true. Không cần tạo thủ công các biến telemetry.
 
 ## 4. Nhập dashboard theo ảnh
 
-1. Trong **Dashboards**, nhấn **+ → Import dashboard** và chọn `HOPE65_Node3.json` đã giải nén.
+1. Trong **Dashboards**, nhấn **+ → Import dashboard** và chọn `HOPE65_D4_Dashboard.json` đã giải nén.
 2. Vào chế độ sửa → **Entity aliases** → chọn `ESP32_HOPE65`. Mẫu tìm thiết bị theo tên `LoRa-HOPE65`. Để tránh gán nhầm, đổi bộ lọc sang **Single entity → Device** và chọn chính xác Device đã lấy token ở bước 1. Lưu alias rồi lưu dashboard.
 3. Kiểm tra cả bảy widget trên hai hàng đầu và ba ô trạng thái ở cuối. Các giá trị cũ có thể vẫn hiển thị khi đứt mạng. Kiểm tra thời điểm nhận dữ liệu và trạng thái của Device trước khi thao tác.
 
@@ -89,8 +89,8 @@ Không bật gửi lại lệnh khi Device kết nối lại. Đường MQTT có
 Trong thư mục gốc đã giải nén của bản đầy đủ, đặt biến `ARDUINOJSON_SRC` thành đường dẫn đến thư mục `src` của ArduinoJson 7.3.1. Các lệnh này chỉ dùng GPIO, UART, LoRa và Modbus mô phỏng, không gửi lệnh lên mạng.
 
 ```bash
-bash tests/run.sh
-g++ -std=c++11 -I"$ARDUINOJSON_SRC" tests/test_cloud.cpp -o test_cloud
+bash tests/d4_check.sh
+g++ -std=c++11 -I"$ARDUINOJSON_SRC" tests/d4_cloud.cpp -o test_cloud
 ./test_cloud
-python3 tests/test_bridge.py "$ARDUINOJSON_SRC"
+python3 tests/d4_bridge.py "$ARDUINOJSON_SRC"
 ```
